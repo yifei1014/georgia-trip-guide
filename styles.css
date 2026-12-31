@@ -856,6 +856,73 @@ a:hover {
   color: var(--ink-secondary);
 }
 
+.transport-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+.info-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.info-card h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin: 0 0 12px;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+
+.info-card li {
+  margin-bottom: 8px;
+}
+
+.info-card li:last-child {
+  margin-bottom: 0;
+}
+
+.info-card strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.safety-strip {
+  background: var(--bg-tinted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.safety-strip h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  margin: 0 0 10px;
+  color: var(--pine);
+}
+
+.safety-strip p {
+  margin: 0;
+}
+
 /* Checklist */
 .checklist-header {
   display: flex;
@@ -1092,6 +1159,7 @@ a:hover {
   .activity-grid,
   .special-experiences,
   .wine-types,
+  .transport-compare-grid,
   .checklist-grid {
     grid-template-columns: 1fr;
   }
