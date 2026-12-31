@@ -1,0 +1,1123 @@
+/* ==========================================================================
+   Georgia 7-Day Travel Guide — Editorial Design System
+   Aesthetic: Kinfolk / Condé Nast Traveler warmth
+   Palette: Alabaster Parchment, Saperavi Burgundy, Alpine Pine, Warm Amber
+   ========================================================================== */
+
+:root {
+  --bg-page: #f8f5f0;
+  --bg-surface: #ffffff;
+  --bg-tinted: #f1ebe1;
+  --bg-dark: #1d1a17;
+
+  --ink-primary: #1f1d1b;
+  --ink-secondary: #544e48;
+  --ink-muted: #7d756c;
+  --ink-inverse: #f8f5f0;
+
+  --wine: #6b2737;
+  --wine-soft: #f5e9ec;
+  --pine: #2d4739;
+  --pine-soft: #e8f0eb;
+  --amber: #b36630;
+  --amber-soft: #f7ede4;
+
+  --border: #e5ddd1;
+  --border-strong: #d4c8b8;
+
+  --font-serif: "Noto Serif SC", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans SC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --shadow-subtle: 0 2px 12px rgba(31, 29, 27, 0.04);
+  --shadow-card: 0 8px 28px rgba(31, 29, 27, 0.06);
+
+  --max-width: 1120px;
+  --nav-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--wine);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Navigation ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(248, 245, 240, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--wine);
+  font-weight: 400;
+  margin-left: 6px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-links a {
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 2px;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--wine);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--wine);
+  opacity: 1;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--bg-dark);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: brightness(0.84) saturate(1.04);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(22, 19, 16, 0.86) 0%,
+    rgba(22, 19, 16, 0.35) 52%,
+    rgba(22, 19, 16, 0.14) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 96px 0 56px;
+  color: var(--ink-inverse);
+}
+
+.hero-kicker {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 240, 0.82);
+  margin: 0 0 14px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 5.4vw, 60px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+  max-width: 780px;
+}
+
+.hero-subtitle {
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: rgba(248, 245, 240, 0.88);
+  max-width: 640px;
+  margin: 0 0 36px;
+  line-height: 1.7;
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(248, 245, 240, 0.22);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(248, 245, 240, 0.68);
+}
+
+.meta-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 80px 0;
+}
+
+.section-tinted {
+  background-color: var(--bg-tinted);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin: 0 0 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.section-desc {
+  color: var(--ink-secondary);
+  max-width: 560px;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+
+/* ---------- Route Overview & Meetup ---------- */
+.route-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.route-stop {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-subtle);
+  position: relative;
+}
+
+.route-step {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+.route-stop h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+}
+
+.route-stop p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.meetup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.meetup-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.meetup-card h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tag-wine {
+  background: var(--wine-soft);
+  color: var(--wine);
+}
+
+.tag-pine {
+  background: var(--pine-soft);
+  color: var(--pine);
+}
+
+.tag-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.meetup-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+.meetup-list li {
+  margin-bottom: 8px;
+}
+
+.meetup-list li:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-note {
+  margin-top: 24px;
+  padding: 18px 24px;
+  background: var(--bg-tinted);
+  border-left: 3px solid var(--wine);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+/* ---------- Photo Gallery Strip ---------- */
+.photo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.photo-figure {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.photo-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.photo-figure:hover img {
+  transform: scale(1.03);
+}
+
+.photo-figure figcaption {
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-figure figcaption strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* ---------- Filter Pills ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.filter-btn.active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #ffffff;
+}
+
+/* ---------- Day-by-Day Itinerary ---------- */
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px 32px;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.day-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.day-card.hidden {
+  display: none;
+}
+
+.day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.day-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.day-badge {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wine);
+  letter-spacing: 0.06em;
+}
+
+.day-head h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.day-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slot-time {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+}
+
+.slot p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.slot strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.day-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.day-footer strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* ---------- Dining & Wine Bars ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.place-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.place-card.hidden {
+  display: none;
+}
+
+.place-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.place-card h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin: 0 0 4px;
+  color: var(--ink-primary);
+}
+
+.place-en {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.place-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.place-meta {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.place-meta span strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Wine Cheat Sheet */
+.wine-banner {
+  margin-top: 40px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: var(--shadow-subtle);
+}
+
+.wine-banner h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  margin: 0 0 10px;
+  color: var(--wine);
+}
+
+.wine-banner > div > p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+.wine-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wine-type {
+  padding: 16px 18px;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.wine-type h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+
+.wine-type p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* ---------- Activities & Hiking ---------- */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 32px;
+}
+
+.hike-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hike-card h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0;
+}
+
+.hike-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat-chip {
+  font-size: 12.5px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.hike-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.special-experiences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.exp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.exp-card h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.exp-card p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.exp-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Prep & Private Driver (GoTrip) ---------- */
+.transport-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 40px;
+}
+
+.transport-head {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.transport-head h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.transport-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 640px;
+}
+
+.transport-table th,
+.transport-table td {
+  text-align: left;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.transport-table th {
+  background: var(--bg-page);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
+.transport-table tr:last-child td {
+  border-bottom: none;
+}
+
+.transport-foot {
+  padding: 16px 28px;
+  background: var(--bg-page);
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Checklist */
+.checklist-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.checklist-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.progress-track {
+  width: 140px;
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pine);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.reset-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.check-group {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.check-group h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-primary);
+}
+
+.check-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.check-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.18s ease;
+}
+
+.check-item input[type="checkbox"]:checked {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+
+.check-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.check-item.checked span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--bg-dark);
+  color: rgba(248, 245, 240, 0.78);
+  padding: 48px 0;
+  font-size: 14px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(248, 245, 240, 0.65);
+}
+
+.print-btn {
+  appearance: none;
+  background: rgba(248, 245, 240, 0.12);
+  border: 1px solid rgba(248, 245, 240, 0.25);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.print-btn:hover {
+  background: rgba(248, 245, 240, 0.22);
+}
+
+/* ---------- Reveal Animation ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-meta,
+  .route-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .day-slots,
+  .cards-grid,
+  .activity-grid,
+  .wine-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wine-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .hero {
+    min-height: 68vh;
+  }
+
+  .hero-meta,
+  .route-strip,
+  .meetup-grid,
+  .photo-trio,
+  .day-slots,
+  .cards-grid,
+  .activity-grid,
+  .special-experiences,
+  .wine-types,
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-card {
+    padding: 22px 20px;
+  }
+
+  .wine-banner {
+    padding: 24px 20px;
+  }
+}
+
+@media print {
+  .site-nav,
+  .filter-bar,
+  .reset-btn,
+  .print-btn {
+    display: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .day-card.hidden,
+  .place-card.hidden {
+    display: block !important;
+  }
+}
